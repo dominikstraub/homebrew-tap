@@ -12,17 +12,19 @@ cask "slate" do
     strategy :github_latest
   end
 
-  depends_on macos: :tahoe
   depends_on arch: :arm64
+  depends_on macos: :tahoe
 
   app "Slate.app"
 
-  uninstall quit: "com.slate.Slate"
+  uninstall quit:       "com.slate.Slate",
+            login_item: "Slate"
 
   zap trash: [
     "~/Library/Application Support/com.slate.Slate",
     "~/Library/Caches/com.slate.Slate",
     "~/Library/HTTPStorages/com.slate.Slate",
+    "~/Library/HTTPStorages/com.slate.Slate.binarycookies",
     "~/Library/Preferences/com.slate.Slate.plist",
     "~/Library/Saved Application State/com.slate.Slate.savedState",
   ]
